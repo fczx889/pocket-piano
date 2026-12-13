@@ -15,11 +15,11 @@ class MainActivity : Activity() {
   super.onCreate(savedInstanceState)
   window.statusBarColor = Color.rgb(90,60,45)
   window.navigationBarColor = Color.rgb(90,60,45)
-  setContentView(GameView())
+  setContentView(GameView(this))
  }
 }
 
-private class GameView : View(MainActivity@this) {
+private class GameView(activity: Activity) : View(activity) {
  private val p = Paint(3)
  private val names = listOf("热水瓶","泰迪熊","蓝眼镜","手提包","绿色吉他")
  private val found = mutableSetOf<Int>()
